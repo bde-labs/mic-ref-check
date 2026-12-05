@@ -1,0 +1,22 @@
+registry:row-4 invalid-mic error: expected [A-Z0-9]{4} vs found 'bad'
+registry:row-4 invalid-operating-mic error: expected [A-Z0-9]{4} vs found 'bad2'
+registry:row-4 invalid-type error: expected OPRT or SGMT vs found 'BADT'
+registry:row-4 invalid-status error: expected ACTIVE, UPDATED, or EXPIRED vs found 'HOLD'
+registry:row-4 invalid-country error: expected [A-Z]{2} vs found 'U1'
+registry:row-4 invalid-date error: CREATION DATE invalid YYYYMMDD '20260230'
+registry:row-4 invalid-date error: LAST UPDATE DATE invalid YYYYMMDD '20261301'
+registry:row-4 invalid-date error: LAST VALIDATION DATE invalid YYYYMMDD '20260010'
+registry:row-4 invalid-date error: EXPIRY DATE invalid YYYYMMDD '20260229'
+registry:row-4 invalid-category error: expected known ISO 10383 category or blank vs found 'XXXX'
+registry:row-4 invalid-lei error: expected valid ISO 17442 LEI or blank vs found '549300SYNTH000000110'
+registry:row-5 duplicate-mic error: MIC QQ0A already defined on row 2
+registry:row-6 oprt-operating-mic-mismatch error: OPRT QQ0E has OPERATING MIC QQ0A
+registry:row-6 unexpected-expiry-date error: ACTIVE row has non-blank EXPIRY DATE '20261201'
+registry:row-7 missing-expiry-date error: EXPIRED row has blank EXPIRY DATE
+registry:row-7 date-order error: LAST UPDATE DATE 20240122 precedes CREATION DATE 20250127
+registry:row-8 date-order error: EXPIRY DATE 20241223 precedes CREATION DATE 20250127
+registry:row-9 missing-parent error: SGMT QQ1C operating MIC ZZ8Z not found in registry
+registry:row-10 parent-not-oprt error: SGMT QQ1D parent QQ0B has type 'SGMT', expected OPRT
+registry:row-11 parent-country-mismatch error: SGMT QQ1E country GB differs from parent QQ0A country US
+registry:row-12 legacy-parent info: EXPIRED SGMT QQ1F parent QQ0B has type 'SGMT'
+registry:row-12 legacy-parent info: EXPIRED SGMT QQ1F country GB differs from parent QQ0B country US

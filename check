@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B - <<'PY'
+from pathlib import Path
+import subprocess
+
+samples = Path('samples')
+cases = [
+    ('clean_registry.csv', 'clean_trades.csv', 'clean.expected.txt', None, 0),
+    ('legacy_warnings_registry.csv', 'legacy_warnings_trades.csv', 'legacy_warnings.expected.txt', None, 0),
+    ('registry_errors_registry.csv', 'empty_trades.csv', 'registry_errors.expected.txt', None, 1),
+    ('clean_registry.csv', 'trade_errors_trades.csv', 'trade_errors.expected.txt', None, 1),
+    ('clean_registry.csv', 'invalid_trade_date.csv', None, 'invalid_trade_date.stderr.expected.txt', 2),
+]
+for registry, trades, out, err, code in cases:
+    result = subprocess.run(['python3', '-B', '-m', 'mic_ref_check', '--registry', str(samples / registry), str(samples / trades)], capture_output=True, text=True)
+    assert (result.returncode, result.stdout, result.stderr) == (code, (samples / out).read_text() if out else '', (samples / err).read_text() if err else ''), (registry, trades, result)
+assert not list(Path('.').rglob('__pycache__'))
+assert not list(Path('.').rglob('*.pyc'))
+PY
