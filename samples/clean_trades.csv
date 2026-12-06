@@ -1,0 +1,5 @@
+row_id,trade_date,mic,operating_mic,country
+t1,2026-11-23,QQ0A,QQ0A,US
+t2,2026-12-27,QQ0B,,
+t3,2026-07-23,QQ1A,QQ1A,GB
+t4,2026-11-30,ZZ9A,ZZ9A,DE

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mic-ref-check"
+version = "0.1.0"
+description = "Offline checker for trade Market Identifier Codes (MICs) against a local ISO 10383 registry CSV."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["iso-10383", "mic", "iso-20022", "fintech", "csv", "validation", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+mic-ref-check = "mic_ref_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/mic-ref-check"
+Repository = "https://github.com/bde-labs/mic-ref-check"
+Issues = "https://github.com/bde-labs/mic-ref-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["mic_ref_check*"]

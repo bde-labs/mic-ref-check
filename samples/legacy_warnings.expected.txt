@@ -1,0 +1,4 @@
+registry:row-5 legacy-parent info: EXPIRED SGMT QQ0C parent QQ0B has type 'SGMT'
+registry:row-6 legacy-parent info: EXPIRED SGMT QQ0D country GB differs from parent QQ0A country US
+trade:w1 expiry-day warning: trade_date 2026-07-24 equals EXPIRY DATE 2026-07-24 for QQ1A
+trade:w2 registry-may-be-superseded warning: trade_date 2026-12-28 is on or after next fourth Monday 2026-12-28 for snapshot 2026-11-23

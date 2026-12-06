@@ -1,0 +1,8 @@
+trade:e1 unknown-mic error: MIC 'ZZ0Z' not found in registry
+trade:e2 not-yet-effective error: trade_date 2022-03-27 precedes CREATION DATE 2022-03-28 for QQ0B
+trade:e3 expired-mic error: trade_date 2026-07-25 is after EXPIRY DATE 2026-07-24 for QQ1A
+trade:e4 expiry-day warning: trade_date 2026-07-24 equals EXPIRY DATE 2026-07-24 for QQ1A
+trade:e5 operating-mic-mismatch error: expected OPERATING MIC QQ0A for QQ0B vs found 'ZZ9A'
+trade:e5 country-mismatch error: expected country US for QQ0B vs found 'DE'
+trade:e6 unknown-mic error: MIC 'ZZ0Z' not found in registry
+trade:e6 registry-may-be-superseded warning: trade_date 2026-12-28 is on or after next fourth Monday 2026-12-28 for snapshot 2026-11-23
